@@ -5,7 +5,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "Nexus-AI | Agentic Career Navigator",
+  title: "Career-Pilot AI | Agentic Career Navigator",
   description: "Your AI-powered career operating system. Navigate, assess, and accelerate your career with intelligent agents.",
 };
 

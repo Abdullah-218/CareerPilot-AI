@@ -1,7 +1,7 @@
 """
 AI Agents for Career Navigation
 """
-from .agentic_career_navigator import (
+from agents.agentic_career_navigator import (
     ReadinessAssessmentAgent,
     MarketIntelligenceAgent,
     RoadmapAgent,

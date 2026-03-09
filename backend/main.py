@@ -1,5 +1,5 @@
 """
-main.py — FastAPI application for Nexus-AI: Agentic Career Navigator
+main.py — FastAPI application for Career-Pilot AI: Agentic Career Navigator
 =====================================================================
 All endpoints are thin wrappers around orchestrator_wrapper.py.
 No business logic lives here.
@@ -7,6 +7,7 @@ No business logic lives here.
 
 import os
 import asyncio
+from pathlib import Path
 from contextlib import asynccontextmanager
 from typing import Optional
 
@@ -19,12 +20,13 @@ import shutil
 
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    _env_path = Path(__file__).resolve().parent / ".env"
+    load_dotenv(dotenv_path=_env_path)
 except ImportError:
     pass
 
-from backend.database.db import db
-from backend.database.schemas import (
+from database.db import db
+from database.schemas import (
     OnboardRequest, OnboardResponse,
     ReadinessStartRequest, ReadinessQuestionsResponse,
     ReadinessEvaluateRequest, ReadinessResultResponse,
@@ -36,7 +38,7 @@ from backend.database.schemas import (
     HandsOnChatRequest, HandsOnChatResponse,
     DashboardResponse,
 )
-from backend.agents import orchestrator_wrapper as ow
+from agents import orchestrator_wrapper as ow
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -46,23 +48,23 @@ from backend.agents import orchestrator_wrapper as ow
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("╔══════════════════════════════════════════╗")
-    print("║   Nexus-AI Backend Starting...           ║")
+    print("║   Career-Pilot AI Backend Starting...    ║")
     print("╚══════════════════════════════════════════╝")
     print(f"  MongoDB: {'✓ Connected' if db.available else '✗ Not available'}")
     print(f"  GROQ_API_KEY: {'✓ Set' if os.getenv('GROQ_API_KEY') else '✗ MISSING'}")
     yield
-    print("Nexus-AI Backend shutting down.")
+    print("Career-Pilot AI Backend shutting down.")
 
 
 app = FastAPI(
-    title="Nexus-AI: Agentic Career Navigator",
+    title="Career-Pilot AI: Agentic Career Navigator",
     description="Production API wrapping the CLI-based career navigation agents.",
     version="2.0.0",
     lifespan=lifespan,
 )
 
 # CORS for Next.js frontend
-frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000")
+frontend_url = os.getenv("FRONTEND_URL", "http://localhost:3000").rstrip("/")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[frontend_url, "http://localhost:3000", "http://127.0.0.1:3000"],
@@ -381,6 +383,10 @@ async def upload_resume(file: UploadFile = File(...), user_id: str = Form(...)):
             file_path=tmp_path,
             file_name=file.filename
         )
+
+        if result.get("status") != "success":
+            error_message = result.get("message", "Failed to process resume")
+            raise HTTPException(status_code=400, detail=error_message)
         
         return JSONResponse(content=result)
     

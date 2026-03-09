@@ -36,7 +36,7 @@ export default function LandingPage() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center">
               <Brain size={16} className="text-white" />
             </div>
-            <span className="font-bold text-lg tracking-tight">Nexus-AI</span>
+            <span className="font-bold text-lg tracking-tight">Career-Pilot AI</span>
           </div>
           <div className="flex items-center gap-3">
             <Link href="/auth" className="btn-ghost text-sm py-2 px-4">Sign In</Link>
@@ -59,11 +59,11 @@ export default function LandingPage() {
 
           <h1 className="text-5xl md:text-7xl font-black tracking-tight mb-6 leading-none">
             Your Agent Powered<br />
-            <span className="gradient-text">Nexus-AI</span>
+            <span className="gradient-text">Career-Pilot AI</span>
           </h1>
 
           <p className="text-xl text-white/50 max-w-2xl mx-auto mb-12 leading-relaxed">
-            Nexus-AI deploys specialised agents to assess your readiness, map your journey,
+            Career-Pilot AI deploys specialised agents to assess your readiness, map your journey,
             monitor your confidence, and reroute you when needed — all in real-time.
           </p>
 
@@ -143,7 +143,7 @@ export default function LandingPage() {
 
       {/* Footer */}
       <footer className="border-t border-white/[0.06] py-8 px-6 text-center text-white/30 text-sm">
-        © 2026 Nexus-AI — Agentic Career Navigator
+        © 2026 Career-Pilot AI — Agentic Career Navigator
       </footer>
     </div>
   );

@@ -1,9 +1,9 @@
 """
 Database layer for MongoDB persistence
 """
-from .db import Database, db
-from .mongo_store import MongoStore
-from .schemas import (
+from database.db import Database, db
+from database.mongo_store import MongoStore
+from database.schemas import (
     OnboardRequest,
     OnboardResponse,
     ReadinessStartRequest,

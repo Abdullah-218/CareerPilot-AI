@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Brain, ChevronRight, Loader2, CheckCircle } from "lucide-react";
@@ -7,7 +7,7 @@ import { startReadiness, evaluateReadiness } from "@/lib/api";
 import { useStore } from "@/store/useStore";
 import ParticleBackground from "@/components/ParticleBackground";
 
-export default function ReadinessPage() {
+function ReadinessContent() {
   const router     = useRouter();
   const params     = useSearchParams();
   const userId     = params.get("uid") || useStore.getState().userId || "";
@@ -159,5 +159,17 @@ export default function ReadinessPage() {
         )}
       </motion.div>
     </div>
+  );
+}
+
+export default function ReadinessPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#0F1117]">
+        <Loader2 size={28} className="animate-spin text-violet-400" />
+      </div>
+    }>
+      <ReadinessContent />
+    </Suspense>
   );
 }

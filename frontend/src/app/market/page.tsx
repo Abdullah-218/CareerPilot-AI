@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, RadarChart, Radar, PolarGrid, PolarAngleAxis } from "recharts";
@@ -29,7 +29,7 @@ function MetricBadge({ label, value, type }: { label: string; value: string; typ
   );
 }
 
-export default function MarketPage() {
+function MarketContent() {
   const params   = useSearchParams();
   const storeUid = useStore((s) => s.userId);
   const userId   = params.get("uid") || storeUid || "";
@@ -170,6 +170,18 @@ export default function MarketPage() {
       </main>
       )}
     </div>
+  );
+}
+
+export default function MarketPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#0F1117]">
+        <Loader2 size={28} className="animate-spin text-blue-400" />
+      </div>
+    }>
+      <MarketContent />
+    </Suspense>
   );
 }
 

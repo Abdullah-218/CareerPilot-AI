@@ -73,7 +73,7 @@ export default function AuthPage() {
           <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center mx-auto mb-4 shadow-glow">
             <Brain size={28} className="text-white" />
           </div>
-          <h1 className="text-3xl font-black mb-2">Welcome to Nexus-AI</h1>
+          <h1 className="text-3xl font-black mb-2">Welcome to Career-Pilot AI</h1>
           <p className="text-white/40">Enter your email to get started or continue your journey.</p>
         </div>
 

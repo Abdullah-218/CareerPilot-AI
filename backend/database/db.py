@@ -5,6 +5,7 @@ Works with MongoDB Atlas (cloud) via the MONGO_URI env variable.
 URI format from Atlas: mongodb+srv://<user>:<pass>@<cluster>.mongodb.net/
 """
 import os
+from pathlib import Path
 from datetime import datetime
 from typing import Optional
 
@@ -17,7 +18,8 @@ except ImportError:
 
 try:
     from dotenv import load_dotenv
-    load_dotenv()
+    _env_path = Path(__file__).resolve().parents[2] / ".env"
+    load_dotenv(dotenv_path=_env_path)
 except ImportError:
     pass
 

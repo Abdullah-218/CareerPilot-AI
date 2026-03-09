@@ -1,9 +1,9 @@
 "use client";
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ChevronRight, ChevronLeft, Plus, X, Loader2, Briefcase, Zap, Star, AlertTriangle, Upload } from "lucide-react";
-import { onboardUser } from "@/lib/api";
+import { onboardUser, API_BASE_URL } from "@/lib/api";
 import { useStore } from "@/store/useStore";
 import ParticleBackground from "@/components/ParticleBackground";
 
@@ -42,7 +42,7 @@ function TagInput({ label, value, onChange, placeholder, icon: Icon, color }: an
   );
 }
 
-export default function OnboardingPage() {
+function OnboardingContent() {
   const router       = useRouter();
   const params       = useSearchParams();
   const setUser      = useStore((s) => s.setUser);
@@ -91,7 +91,7 @@ export default function OnboardingPage() {
       console.log("📄 Uploading resume:", file.name);
 
       // Call API with file upload
-      const response = await fetch("http://localhost:8000/api/resume/upload", {
+      const response = await fetch(`${API_BASE_URL}/api/resume/upload`, {
         method: "POST",
         body: formData, // Don't set Content-Type header - browser will set it with boundary
       });
@@ -433,5 +433,17 @@ export default function OnboardingPage() {
         </div>
       </motion.div>
     </div>
+  );
+}
+
+export default function OnboardingPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#0F1117]">
+        <Loader2 size={28} className="animate-spin text-violet-400" />
+      </div>
+    }>
+      <OnboardingContent />
+    </Suspense>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import { useSearchParams, useRouter } from "next/navigation";
 import { RefreshCw, ArrowLeft, Loader2, CheckCircle, AlertTriangle, ChevronRight } from "lucide-react";
@@ -32,7 +32,7 @@ function ConfidenceCircle({ score }: { score: number }) {
   );
 }
 
-export default function ReroutePage() {
+function RerouteContent() {
   const router   = useRouter();
   const params   = useSearchParams();
   const storeUid = useStore((s) => s.userId);
@@ -173,5 +173,17 @@ export default function ReroutePage() {
       </main>
       )}
     </div>
+  );
+}
+
+export default function ReroutePage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#0F1117]">
+        <Loader2 size={28} className="animate-spin text-blue-400" />
+      </div>
+    }>
+      <RerouteContent />
+    </Suspense>
   );
 }

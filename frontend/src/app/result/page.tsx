@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, TrendingDown, TrendingUp, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
@@ -46,7 +46,7 @@ function ScoreGauge({ score }: { score: number }) {
   );
 }
 
-export default function ResultPage() {
+function ResultContent() {
   const router = useRouter();
   const params = useSearchParams();
   const userId = params.get("uid") || "";
@@ -130,5 +130,17 @@ export default function ResultPage() {
         </button>
       </motion.div>
     </div>
+  );
+}
+
+export default function ResultPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#0F1117]">
+        <Loader2 size={28} className="animate-spin text-blue-400" />
+      </div>
+    }>
+      <ResultContent />
+    </Suspense>
   );
 }

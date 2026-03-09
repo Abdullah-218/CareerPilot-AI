@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { motion } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
@@ -34,7 +34,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   );
 };
 
-export default function DashboardPage() {
+function DashboardContent() {
   const router   = useRouter();
   const params   = useSearchParams();
   const storeUid = useStore((s) => s.userId);
@@ -83,7 +83,7 @@ export default function DashboardPage() {
             <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-violet-600 flex items-center justify-center">
               <Brain size={14} className="text-white" />
             </div>
-            <span className="font-bold">Nexus-AI</span>
+            <span className="font-bold">Career-Pilot AI</span>
             <span className="text-white/20 text-sm hidden md:block">· {career_state?.current_target_role || profile?.target_role}</span>
           </div>
           <div className="flex items-center gap-2">
@@ -185,5 +185,17 @@ export default function DashboardPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-[#0F1117]">
+        <Loader2 size={28} className="animate-spin text-blue-400" />
+      </div>
+    }>
+      <DashboardContent />
+    </Suspense>
   );
 }

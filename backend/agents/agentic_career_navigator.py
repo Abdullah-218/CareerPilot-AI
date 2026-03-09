@@ -21,17 +21,11 @@ Usage:
 import json
 import re
 import os
-import sys
 import time
 import shutil
 from datetime import date, timedelta, datetime
 from typing import Optional, Dict, Any, List
 from pathlib import Path
-
-# Add project root to path so we can import database modules
-PROJECT_ROOT = str(Path(__file__).parent.parent)
-if PROJECT_ROOT not in sys.path:
-    sys.path.insert(0, PROJECT_ROOT)
 
 try:
     from dotenv import load_dotenv
@@ -42,8 +36,8 @@ except ImportError:
 from groq import AuthenticationError, Groq
 
 # Import database modules
-from backend.core.user_context import UserContextManager
-from backend.database.db import db
+from core.user_context import UserContextManager
+from database.db import db
 
 # Import resume analysis dependencies
 try:

@@ -12,16 +12,12 @@ STRICT RULES:
 """
 
 import os
-import sys
 import json
 from datetime import datetime, timedelta
 from typing import Any, Dict, List, Optional
 
-# ── Ensure project imports resolve ────────────────────────────────
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-
 # ── Import original agents (unmodified) ───────────────────────────
-from backend.agents.agentic_career_navigator import (
+from agents.agentic_career_navigator import (
     ReadinessAssessmentAgent,
     MarketIntelligenceAgent,
     RoadmapAgent,
@@ -31,7 +27,7 @@ from backend.agents.agentic_career_navigator import (
     call_llm,
     extract_json,
 )
-from backend.database.db import db
+from database.db import db
 
 # ── In-memory session cache ───────────────────────────────────────
 # Stores ephemeral Q&A data (questions + temp conversation state).
@@ -1013,7 +1009,7 @@ def analyze_resume_file(user_id: str, file_path: str, file_name: str) -> dict:
         }
     """
     try:
-        from backend.agents.agentic_career_navigator import ResumeAnalyzerAgent
+        from .agentic_career_navigator import ResumeAnalyzerAgent
         
         print(f"[Resume Analysis] Processing {file_name} for user {user_id}...")
         
