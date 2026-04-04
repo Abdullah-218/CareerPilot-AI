@@ -604,12 +604,6 @@ pip install 'pymongo[srv]'
 
 ---
 
-## 📝 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
@@ -618,11 +612,11 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 
 ## 👨‍💻 Author
 
-Built with ❤️ by Abdullah
+Developed By Abdullah
 
 ---
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Groq** for lightning-fast LLM inference
 - **MongoDB Atlas** for reliable cloud database
