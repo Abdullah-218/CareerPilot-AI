@@ -50,6 +50,7 @@
 **Backend**
 - FastAPI (Python 3.11+)
 - Groq API (openai/gpt-oss-120b)
+- LangGrapgh
 - MongoDB Atlas (cloud database)
 - PyMongo (with SRV support)
 - PDFMiner + OCR (resume parsing)
